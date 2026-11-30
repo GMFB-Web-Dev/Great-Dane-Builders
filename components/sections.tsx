@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import { artwork } from "@/lib/image-assets";
+import { artwork, photos } from "@/lib/image-assets";
 import { values } from "@/lib/site-data";
 import { Reveal } from "./reveal";
 import { VanLink } from "./brand";
@@ -18,7 +18,7 @@ export function Credentials() {
 
 export function AboutPreview() {
   return (
-    <Reveal><section id="about" className="split-feature about-preview"><div><h2>About Us</h2><div className="title-rule title-rule--dark" /><p>Established in 2017, Great Dane Builders specialises in renovations, additions and alterations, villa and bungalow restorations, outdoor living and new builds. We take a hands-on approach, coordinating trusted trades and managing each project from start to finish.</p><p>Dane is a qualified builder with a background in residential construction and around seven years as a foreman before co-founding GDB. He brings practical thinking, technical skill and high standards to every build. Pat draws on his corporate and accounting experience to oversee costing, finances and administration, keeping the business organised and projects well supported.</p><p>Our mission is to restore the past and build the future through quality workmanship, integrity and flexibility. We believe in clear communication, tidy sites and dependable follow-through. Whether we’re updating one space or managing a full renovation, we aim to be a safe pair of hands you can trust.</p><VanLink href="/about" variant="dark">About us</VanLink></div><div className="feature-placeholder" aria-label="Project image placeholder" /></section></Reveal>
+    <Reveal><section id="about" className="split-feature about-preview"><div><h2>About Us</h2><div className="title-rule title-rule--dark" /><p>Established in 2017, Great Dane Builders specialises in renovations, additions and alterations, villa and bungalow restorations, outdoor living and new builds. We take a hands-on approach, coordinating trusted trades and managing each project from start to finish.</p><p>Dane is a qualified builder with a background in residential construction and around seven years as a foreman before co-founding GDB. He brings practical thinking, technical skill and high standards to every build. Pat draws on his corporate and accounting experience to oversee costing, finances and administration, keeping the business organised and projects well supported.</p><p>Our mission is to restore the past and build the future through quality workmanship, integrity and flexibility. We believe in clear communication, tidy sites and dependable follow-through. Whether we’re updating one space or managing a full renovation, we aim to be a safe pair of hands you can trust.</p><VanLink href="/about" variant="dark">About us</VanLink></div><div className="feature-placeholder"><Image src={photos.homeAboutTeam} alt="Dane and Pat with Pixie beside the Great Dane Builders van" fill quality={85} placeholder="blur" sizes="(max-width: 780px) calc(100vw - 44px), 50vw" style={{ objectPosition: "center 65%" }} /></div></section></Reveal>
   );
 }
 

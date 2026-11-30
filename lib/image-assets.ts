@@ -10,6 +10,8 @@ import heroContact from "@/public/assets/hero-contact-build.jpg";
 import heroHome from "@/public/assets/hero-home.jpg";
 import heroRenovations from "@/public/assets/hero-renovations.png";
 import heroServices from "@/public/assets/hero-services.png";
+import homeAboutTeam from "@/public/assets/home-about-team.jpg";
+import meetGdbTeam from "@/public/assets/meet-gdb-team.jpg";
 import newBuildCabin from "@/public/assets/new-build-gallery-cabin.png";
 import newBuildWrapped from "@/public/assets/new-build-gallery-wrapped.png";
 import outdoorPath from "@/public/assets/outdoor-path.jpg";
@@ -35,7 +37,7 @@ export const photos = {
   galleryVilla, galleryWindow, heroAbout, heroContact, heroHome,
   heroRenovations, heroServices, newBuildCabin, newBuildWrapped,
   outdoorPath, outdoorPlanter, outdoorPorch, outdoorRetaining,
-  projectManagement, renovations, villa,
+  projectManagement, renovations, villa, homeAboutTeam, meetGdbTeam,
   outdoorLiving: galleryFence,
   outdoorDeck: heroAbout,
   outdoorRedDeck: heroHome,
