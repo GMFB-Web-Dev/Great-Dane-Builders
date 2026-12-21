@@ -31,7 +31,7 @@ const homeStructuredData = {
       legalName: "Great Dane Builders Limited",
       url: homeUrl,
       description: pageSeo["/"].description,
-      logo: siteUrl("/assets/gdb-logo.png"),
+      logo: siteUrl("/assets/optimized/favicon-180.png"),
       telephone: contact.phoneHref.slice("tel:".length),
       email: contact.email,
       areaServed: { "@type": "AdministrativeArea", name: contact.mapLabel },
