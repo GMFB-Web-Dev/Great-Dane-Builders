@@ -102,13 +102,13 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const recipients = (process.env.CONTACT_TO ?? "")
-    .split(",")
-    .map((address) => address.trim())
-    .filter(Boolean);
-  if (!apiKey || recipients.length === 0) {
-    const missingVariable = apiKey ? "CONTACT_TO" : "RESEND_API_KEY";
-    console.error(missingVariable + " is not configured.");
+  const recipient = process.env.CONTACT_TO?.trim();
+  if (!apiKey || !recipient || !emailPattern.test(recipient) || /[,;<>]/.test(recipient)) {
+    console.error(
+      apiKey
+        ? "CONTACT_TO must contain one email address."
+        : "RESEND_API_KEY is not configured.",
+    );
     return response(
       { error: "Email delivery is temporarily unavailable. Please try again shortly." },
       503,
@@ -148,7 +148,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send(
       {
         from: "Great Dane Builders <enquiries@weblaunch.co.nz>",
-        to: recipients,
+        to: recipient,
         replyTo: email,
         subject: `Website enquiry: ${service} — ${name}`,
         react: emailContent,

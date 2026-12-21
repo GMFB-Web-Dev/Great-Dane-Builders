@@ -21,8 +21,8 @@ RESEND_API_KEY=your_resend_api_key
 CONTACT_TO=enquiries@example.com
 ```
 
-Use a comma-separated list in `CONTACT_TO` to deliver enquiries to multiple
-addresses. Both variables are read server-side by `/api/enquiries`.
+Set `CONTACT_TO` to one email address. Both variables are read server-side by
+`/api/enquiries`.
 
 ## Quality checks
 
