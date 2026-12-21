@@ -13,15 +13,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-The contact form sends website enquiries through Resend. Configure the secret
-server-side in Vercel (or in an ignored `.env.local` file for local development):
+The contact form sends website enquiries through Resend. Set these variables in
+Vercel or in an ignored `.env.local` file for local development.
 
 ```bash
 RESEND_API_KEY=your_resend_api_key
+CONTACT_TO=enquiries@example.com
 ```
 
-The API key is only read by the `/api/enquiries` route and is never exposed to
-the browser.
+Use a comma-separated list in `CONTACT_TO` to deliver enquiries to multiple
+addresses. Both variables are read server-side by `/api/enquiries`.
 
 ## Quality checks
 

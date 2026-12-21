@@ -4,7 +4,6 @@ export const contact = {
   phoneDisplay: "021 970 066",
   phoneHref: "tel:+6421970066",
   email: "dane@gdb.co.nz",
-  secondaryEmail: "pat@gdb.co.nz",
   facebook: "https://www.facebook.com/p/Great-Dane-Builders-LTD-61576536329481/",
   instagram: "https://www.instagram.com/great_dane_builders/",
   map: "https://www.google.com/maps/search/?api=1&query=Auckland%2C%20New%20Zealand",

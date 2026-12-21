@@ -5,7 +5,6 @@ import {
   type EnquiryPayload,
   type EnquiryService,
 } from "@/lib/enquiries";
-import { contact } from "@/lib/site-data";
 
 const MAX_BODY_BYTES = 12_000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -103,8 +102,13 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not configured.");
+  const recipients = (process.env.CONTACT_TO ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  if (!apiKey || recipients.length === 0) {
+    const missingVariable = apiKey ? "CONTACT_TO" : "RESEND_API_KEY";
+    console.error(missingVariable + " is not configured.");
     return response(
       { error: "Email delivery is temporarily unavailable. Please try again shortly." },
       503,
@@ -144,7 +148,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send(
       {
         from: "Great Dane Builders <enquiries@weblaunch.co.nz>",
-        to: [contact.email, contact.secondaryEmail],
+        to: recipients,
         replyTo: email,
         subject: `Website enquiry: ${service} — ${name}`,
         react: emailContent,
