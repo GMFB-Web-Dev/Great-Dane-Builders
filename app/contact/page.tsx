@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { photos } from "@/lib/image-assets";
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm, ContactIntro, ContactMap } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = { title: "Contact Us" };
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return <main><Hero image={photos.heroContact} imagePosition="center" title="Your Build Starts Here" text="Whether you’re planning a renovation, alteration, outdoor living project or something completely new, get in touch with the Great Dane Builders team to start the conversation." secondaryLabel="About us" secondaryHref="/about" />

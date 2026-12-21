@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { photos } from "@/lib/image-assets";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceBlock } from "@/components/sections";
 import { Gallery, NewBuildsShowcase, OutdoorLivingShowcase } from "@/components/carousels";
 import { ContactIntro } from "@/components/contact";
@@ -9,7 +9,7 @@ import { VanLink } from "@/components/brand";
 import { Reveal } from "@/components/reveal";
 import { galleryImages, renovationGalleryImages } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata = pageMetadata("/services");
 
 export default function ServicesPage() {
   return <main className="services-page"><Hero image={photos.heroServices} imagePosition="center 58%" title="Your Project, Built Right" text="From renovations and outdoor living to new builds and project management, GDB has the resources and trusted trades to manage projects of all sizes." secondaryLabel="About us" secondaryHref="/about" />

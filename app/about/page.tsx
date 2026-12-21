@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Hero } from "@/components/hero";
 import { photos } from "@/lib/image-assets";
+import { pageMetadata } from "@/lib/seo";
 import { Credentials, Values } from "@/components/sections";
 import { Testimonials } from "@/components/carousels";
 import { ContactForm, ContactIntro } from "@/components/contact";
@@ -9,7 +9,7 @@ import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
 import { VanLink } from "@/components/brand";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return <main><Hero image={photos.heroAbout} imagePosition="center 55%" title="Built On Experience." text="A hands-on Auckland building team bringing practical experience, dependable project management and quality workmanship to every build." />

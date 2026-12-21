@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { photos } from "@/lib/image-assets";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceBlock } from "@/components/sections";
 import { Gallery } from "@/components/carousels";
 import { ContactForm, ContactIntro } from "@/components/contact";
@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
 import { renovationGalleryImages } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Renovations, Additions & Alterations" };
+export const metadata = pageMetadata("/services/renovations");
 
 export default function RenovationsPage() {
   return <main><Hero image={photos.heroRenovations} imagePosition="center" title="Renovate. Restore. Extend." text="From full renovations and character home restorations to additions and alterations, create a home that works better for the way you live while respecting what is already there." />

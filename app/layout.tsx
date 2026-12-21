@@ -3,6 +3,7 @@ import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
 import favicon from "@/public/assets/optimized/favicon-32.png";
 import appleIcon from "@/public/assets/optimized/favicon-180.png";
+import { siteName, siteOrigin } from "@/lib/seo";
 
 const montserrat = Montserrat({
   variable: "--font-heading",
@@ -19,13 +20,11 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Great Dane Builders | Auckland Builders",
-    template: "%s | Great Dane Builders",
-  },
-  description:
-    "Auckland residential builders specialising in renovations, additions, character-home restoration, outdoor living and project management.",
-  metadataBase: new URL("https://www.gdb.co.nz"),
+  title: siteName,
+  metadataBase: new URL(siteOrigin),
+  robots: process.env.VERCEL_ENV === "preview"
+    ? { index: false, follow: true }
+    : { "max-image-preview": "large" },
   icons: {
     icon: [{ url: favicon.src, type: "image/png", sizes: "32x32" }],
     shortcut: favicon.src,
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-NZ"
       className={`${montserrat.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
